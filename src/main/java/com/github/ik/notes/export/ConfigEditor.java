@@ -7,18 +7,17 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.fonts.inter.FlatInterFont;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
-import com.formdev.flatlaf.util.UIScale;
 import com.github.ik.notes.export.gui.ConfigEditorForm;
 import com.github.ik.notes.export.gui.dialogs.ErrorDialog;
 
-
 import javax.swing.*;
-import java.io.*;
+import java.awt.*;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
 import java.lang.reflect.Proxy;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
-import java.awt.Font;
 
 public class ConfigEditor {
 
