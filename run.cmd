@@ -19,7 +19,7 @@ rem set new JAVA_HOME with Notes Client JVM
 set JAVA_HOME=%NOTES_HOME%\jvm
 
 rem run program
-"%JAVA_HOME%\bin\java.exe" -Xms128m -Xmx512m -jar export2excel-0.0.1-SNAPSHOT.jar -config %1 %2
+"%JAVA_HOME%\bin\java.exe" -Xms128m -Xmx512m -jar export2excel-0.0.1-SNAPSHOT.jar %1
 pause
 
 rem restore JAVA_HOME

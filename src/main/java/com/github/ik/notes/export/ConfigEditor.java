@@ -1,11 +1,13 @@
 package com.github.ik.notes.export;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.fonts.inter.FlatInterFont;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
+import com.formdev.flatlaf.util.UIScale;
 import com.github.ik.notes.export.gui.ConfigEditorForm;
 import com.github.ik.notes.export.gui.dialogs.ErrorDialog;
 
@@ -42,6 +44,7 @@ public class ConfigEditor {
 
         // Setting font.
         FlatInterFont.install();
+        FlatLaf.setPreferredFontFamily(FlatInterFont.FAMILY);
         UIManager.put("defaultFont", new javax.swing.plaf.FontUIResource(FlatInterFont.FAMILY, java.awt.Font.PLAIN, 13));
         Font base = UIManager.getFont("defaultFont");
         UIManager.put("TableHeader.font", base.deriveFont(Font.BOLD));
