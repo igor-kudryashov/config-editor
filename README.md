@@ -43,8 +43,10 @@ different one. This bug is definitely resolved in version 9 and later.
 
 ### Requirements
 
-- **JDK 8** — required. The project uses JAXB (`javax.xml.bind`), which was removed from the JDK in Java 11, so the
-  application will not run on Java 9+.
+- **JDK 8** — is the preferred option, as the project uses JAXB (`javax.xml.bind`), which was marked as deprecated in Java
+  9 and subsequently removed from the JDK entirely in Java 11. If you wish to use a newer version of Java, Maven will
+  download the necessary additional dependencies; a special profile named `jaxb-for-java9-plus` has been included in the
+  `pom.xml` file for this purpose.
 - **Maven 3.x** — for building.
 - **[notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel)** — the tool that performs the actual
   export using the generated `config.xml`.
@@ -228,8 +230,9 @@ GUI-редактор файла `config.xml` для проекта *
 
 ### Требования
 
-- **JDK 8** — обязательно. Проект использует JAXB (`javax.xml.bind`), который был удалён из JDK начиная с Java 11,
-  поэтому на Java 9+ приложение не запустится.
+- **JDK 8** — предпочтительный вариант, т.к. проект использует JAXB (`javax.xml.bind`), который в Java 9 был объявлен
+  устаревшим, а в Java 11 был окончательно удалён из JDK. Если вы захотите использовать более новую версию Java, то
+  Maven загрузит дополнительные зависимости, для этого в файле pom.xml добавлен специальный профиль jaxb-for-java9-plus.
 - **Maven 3.x** — для сборки.
 - **[notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel)** — утилита, которая выполняет сам
   экспорт по созданному `config.xml`.
