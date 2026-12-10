@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<configuration>
+    <server>dc1-lnprod03/BANKEXP/RU</server>
+    <filename>Production/salaryproject.nsf</filename>
+    <view></view>
+    <search>Form = "ClientDelegate" &amp; inn != "" &amp; (@length(inn) != 12 | @tonumber(inn) &lt; 10)</search>
+    <output>salary-{date:ddMMyyyyHHmmss}.xlsx</output>
+    <fields>
+        <field position="1">
+            <title>UNID</title>
+            <value>@DocumentUniqueID</value>
+            <comment></comment>
+        </field>
+        <field position="2">
+            <title>ФИО</title>
+            <value>@Trim(LName + " " + FName + " " + MName)</value>
+            <comment></comment>
+        </field>
+        <field position="3">
+            <title>ИНН</title>
+            <value>inn</value>
+            <comment></comment>
+        </field>
+        <field position="4">
+            <title>Серия паспорта</title>
+            <value>DocSerial</value>
+            <comment></comment>
+        </field>
+        <field position="5">
+            <title>Номер паспорта</title>
+            <value>DocNumber</value>
+            <comment></comment>
+        </field>
+        <field position="6">
+            <title>Дата рождения</title>
+            <value>BirthDate</value>
+            <comment></comment>
+        </field>
+        <field position="7">
+            <title>Организация</title>
+            <value>PARENTNAME_SHORT</value>
+            <comment></comment>
+        </field>
+        <field position="8">
+            <title>UNID Организации</title>
+            <value>ParentUNID</value>
+            <comment></comment>
+        </field>
+    </fields>
+    <keys/>
+</configuration>
