@@ -39,7 +39,11 @@ file, eliminating the need for manual editing.
 On high-resolution monitors, font scaling may appear distorted. I was unable to configure proper font rendering using
 Java 1.8.0_321, which comes with the Notes Client 10.0.1 package. However, there are no such font issues when using
 Eclipse OpenJ9 Java 1.8.0_512. If the fonts in the GUI appear too large with your current version of Java, try using a
-different one. This bug is definitely resolved in version 9 and later.
+different one. This bug is definitely resolved in version 9 and later.<br>
+
+Also, in some versions of Java 8 on macOS, you may receive a message `Warning: the fonts "Times" and "Lucida Bright" 
+are not available for the Java logical font "Serif", which may have unexpected appearance or behavior. Re-enable the 
+"Times" font to remove this warning.`
 
 ### Requirements
 
@@ -169,11 +173,9 @@ rotation (up to 5 files). If the configuration file is missing, the application 
 
 ### Limitations
 
-- **Java 8** is required.
 - Editing existing table rows is not supported yet: remove the row and add it again.
-- The **Run now** button validates and saves the configuration and then shows a progress dialog. The actual export is
-  performed by [notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel); direct integration is not
-  implemented yet.
+- The **Run now** button validates and saves the configuration, then launches the process in a separate terminal window.
+  The actual export is performed by [notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel); direct integration is not implemented yet.
 
 ### Project structure
 
@@ -232,7 +234,11 @@ GUI-редактор файла `config.xml` для проекта *
 
 - **JDK 8** — предпочтительный вариант, т.к. проект использует JAXB (`javax.xml.bind`), который в Java 9 был объявлен
   устаревшим, а в Java 11 был окончательно удалён из JDK. Если вы захотите использовать более новую версию Java, то
-  Maven загрузит дополнительные зависимости, для этого в файле pom.xml добавлен специальный профиль jaxb-for-java9-plus.
+  Maven загрузит дополнительные зависимости, для этого в файле pom.xml добавлен специальный профиль jaxb-for-java9-plus.<br>
+
+  Так же в некоторых версиях Java 8 в macOS вы можете получить сообщение `Warning: the fonts "Times" and "Lucida Bright" 
+  are not available for the Java logical font "Serif", which may have unexpected appearance or behavior. Re-enable the 
+  "Times" font to remove this warning."`  
 - **Maven 3.x** — для сборки.
 - **[notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel)** — утилита, которая выполняет сам
   экспорт по созданному `config.xml`.
@@ -354,11 +360,9 @@ Windows:
 
 ### Ограничения
 
-- Приложение требует **Java 8**.
 - Изменение существующих строк таблиц пока не поддерживается: строку нужно удалить и добавить заново.
-- Кнопка **Run now** проверяет и сохраняет конфигурацию, после чего показывает диалог прогресса. Фактический экспорт
-  выполняет [notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel); прямая интеграция с ним пока
-  не реализована.
+- Кнопка **Run now** проверяет и сохраняет конфигурацию, после чего запускает процесс в отдельном окне терминала. 
+  Фактический экспорт выполняет [notes-data-to-excel](https://github.com/igor-kudryashov/notes-data-to-excel); прямая интеграция с ним пока не реализована.
 
 ### Структура проекта
 

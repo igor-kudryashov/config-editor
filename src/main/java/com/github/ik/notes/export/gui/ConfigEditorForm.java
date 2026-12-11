@@ -1,6 +1,7 @@
 package com.github.ik.notes.export.gui;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.formdev.flatlaf.fonts.inter.FlatInterFont;
 import com.github.ik.notes.export.ConfigurationWriter;
 import com.github.ik.notes.export.ExportLogManager;
 import com.github.ik.notes.export.gui.dialogs.FieldEditDialog;
@@ -776,13 +777,14 @@ public class ConfigEditorForm extends JFrame {
      * Shows the About dialog.
      */
     private void showAboutDialog() {
-        String aboutText = "<html><body><h2 style='margin:0'>Config Editor</h2><br></br>" +
-                "Version 1.0<br></br>" +
+        String aboutText = "<html><head><style>body{font-family:'Inter', sans-serif;}</style>x</head>" +
+                "<body><h2 style='margin:0'>Config Editor</h2><br></br>Version 1.0<br></br>" +
                 "<p style='width: 350px;margin-top:10px'>A GUI editor for modifying the config.xml configuration file<br></br>" +
                 "for the 'Exporting data from Lotus Notes to Microsoft Excel' application. " +
                 "<a href='https://github.com/igor-kudryashov/notes-data-to-excel'>See GitHub repository</a></p></body></html>";
 
         JEditorPane pane = new JEditorPane("text/html", aboutText);
+        pane.setFont(new Font(FlatInterFont.FAMILY, Font.PLAIN, 13));
         pane.setEditable(false);
         pane.setOpaque(false);
         pane.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
