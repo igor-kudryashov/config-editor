@@ -160,9 +160,9 @@ public class ConfigEditor {
                         return null;
                     }
             );
-
-            applicationClass.getMethod("setQuitHandler", quitHandlerInterface)
-                    .invoke(application, quitHandler);
+            java.lang.reflect.Method setQuitHandlerMethod =
+                    applicationClass.getMethod("setQuitHandler", quitHandlerInterface);
+            setQuitHandlerMethod.invoke(application, quitHandler);
             LOGGER.info("Registered macOS quit handler");
 
         } catch (ClassNotFoundException e) {
