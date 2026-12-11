@@ -153,15 +153,10 @@ Example:
             <comment>Unique document identifier</comment>
         </field>
         <field position="2">
-            <title>Full name</title>
-            <value>@Trim(LName + " " + FName + " " + MName)</value>
+            <title>Name</title>
+            <value>@Trim(Name)</value>
             <comment></comment>
-        </field>
-        <field position="3">
-            <title>Organization</title>
-            <value>PARENTNAME_SHORT</value>
-            <comment></comment>
-        </field>
+        </field>       
     </fields>
 </configuration>
 ```
@@ -341,14 +336,9 @@ Windows:
         </field>
         <field position="2">
             <title>ФИО</title>
-            <value>@Trim(LName + " " + FName + " " + MName)</value>
+            <value>@Trim(Name)</value>
             <comment></comment>
-        </field>
-        <field position="3">
-            <title>Организация</title>
-            <value>PARENTNAME_SHORT</value>
-            <comment></comment>
-        </field>
+        </field>       
     </fields>
 </configuration>
 ```
