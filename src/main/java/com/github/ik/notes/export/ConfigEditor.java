@@ -104,8 +104,11 @@ public class ConfigEditor {
     /**
      * Registers a quit handler for macOS.
      * <p>
-     * This method registers a quit handler that will be invoked when the user requests to quit the application.
+     * The handler responds to the system quit request via {@code QuitResponse}:
+     * {@code performQuit()} approves termination, {@code cancelQuit()} keeps the
+     * application running (e.g. when the user cancels the save dialog).
      * </p>
+     *
      * @param frame the main application frame
      */
     private static void registerMacOSQuitHandler(ConfigEditorForm frame) {
@@ -121,10 +124,40 @@ public class ConfigEditor {
                     (proxy, method, args) -> {
                         if (method.getName().equals("handleQuitRequestWith")) {
                             LOGGER.info("Received application quit request (Cmd+Q)");
-                            SwingUtilities.invokeLater(frame::closeAction);
+                            final Object quitResponse = args[1];
+
+                            SwingUtilities.invokeLater(() -> {
+                                try {
+                                    if (frame.requestClose()) {
+                                        LOGGER.info("Quit approved");
+                                        frame.dispose();
+                                        quitResponse.getClass()
+                                                .getMethod("performQuit")
+                                                .invoke(quitResponse);
+                                    } else {
+                                        LOGGER.info("Quit cancelled by user");
+                                        quitResponse.getClass()
+                                                .getMethod("cancelQuit")
+                                                .invoke(quitResponse);
+                                    }
+                                } catch (Exception e) {
+                                    LOGGER.log(Level.WARNING, "Failed to handle quit response", e);
+                                    try {
+                                        quitResponse.getClass()
+                                                .getMethod("cancelQuit")
+                                                .invoke(quitResponse);
+                                    } catch (Exception e2) {
+                                        LOGGER.log(Level.WARNING, "Failed to cancel quit", e2);
+                                    }
+                                }
+                            });
                             return null;
                         }
-                        return method.invoke(proxy, args);
+                        // Avoid recursion for Object methods (toString/hashCode/equals)
+                        if (method.getDeclaringClass() == Object.class) {
+                            return method.invoke(frame, args);
+                        }
+                        return null;
                     }
             );
 
@@ -138,6 +171,7 @@ public class ConfigEditor {
             LOGGER.log(Level.WARNING, "Could not register MacOS quit handler", e);
         }
     }
+
 
     /**
      * Detects whether Windows is using a dark theme by querying the registry.

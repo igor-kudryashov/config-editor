@@ -2,6 +2,7 @@ package com.github.ik.notes.export.gui;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.github.ik.notes.export.ConfigurationWriter;
+import com.github.ik.notes.export.ExportLogManager;
 import com.github.ik.notes.export.gui.dialogs.FieldEditDialog;
 import com.github.ik.notes.export.gui.dialogs.KeyEditDialog;
 import com.github.ik.notes.export.gui.tableModels.FieldTableModel;
@@ -10,7 +11,6 @@ import com.github.ik.notes.export.gui.utils.GridBagHelper;
 import com.github.ik.notes.export.models.Configuration;
 import com.github.ik.notes.export.models.Field;
 import com.github.ik.notes.export.models.Key;
-import com.github.ik.notes.export.ExportLogManager;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkEvent;
@@ -20,8 +20,6 @@ import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Unmarshaller;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.IOException;
@@ -166,26 +164,21 @@ public class ConfigEditorForm extends JFrame {
         fileMenu.add(saveItem);
         fileMenu.addSeparator();
 
-        // Create the Close menu item
-        JMenuItem closeItem = new JMenuItem("Close");
-        closeItem.setIcon(new FlatSVGIcon("icons/exit.svg", SMALL_SIZE_ICON, SMALL_SIZE_ICON));
-        if (System.getProperty("os.name").toLowerCase().contains("win")) {
-            closeItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, KeyEvent.ALT_DOWN_MASK));
-        } else if (System.getProperty("os.name").toLowerCase().contains("linux")) {
-            closeItem.setAccelerator(KeyStroke.getKeyStroke('Q', KeyEvent.CTRL_DOWN_MASK));
-        } else {
-            closeItem.setAccelerator(KeyStroke.getKeyStroke('W', KeyEvent.CTRL_DOWN_MASK));
-        }
-        closeItem.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.exit(0);
+        // Create the Close menu item for Windows and Linux
+        if (!System.getProperty("os.name").toLowerCase().contains("mac")) {
+            JMenuItem closeItem = new JMenuItem("Close");
+            closeItem.setIcon(new FlatSVGIcon("icons/exit.svg", SMALL_SIZE_ICON, SMALL_SIZE_ICON));
+            if (System.getProperty("os.name").toLowerCase().contains("win")) {
+                closeItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, KeyEvent.ALT_DOWN_MASK));
+            } else if (System.getProperty("os.name").toLowerCase().contains("linux")) {
+                closeItem.setAccelerator(KeyStroke.getKeyStroke('Q', KeyEvent.CTRL_DOWN_MASK));
+            } else {
+                closeItem.setAccelerator(KeyStroke.getKeyStroke('W', KeyEvent.CTRL_DOWN_MASK));
             }
-        });
 
-        closeItem.addActionListener(e -> closeAction());
-        fileMenu.add(closeItem);
-
+            closeItem.addActionListener(e -> closeAction());
+            fileMenu.add(closeItem);
+        }
         menuBar.add(fileMenu);
 
         // Run Menu
@@ -254,12 +247,6 @@ public class ConfigEditorForm extends JFrame {
         } else {
             closeBtn.setMnemonic('W');
         }
-        closeBtn.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.exit(0);
-            }
-        });
 
         closeBtn.addActionListener(e -> closeAction());
         toolBar.add(closeBtn);
@@ -593,16 +580,23 @@ public class ConfigEditorForm extends JFrame {
         return true;
     }
 
+    public boolean requestClose() {
+        LOGGER.info("Application close requested");
+        if (checkSaveBeforeClose()) {
+            LOGGER.info("Application close approved");
+            return true;
+        }
+        LOGGER.fine("Close cancelled by the user");
+        return false;
+    }
+
     /**
      * Closes the application.
      */
     public void closeAction() {
-        LOGGER.info("Application close requested");
-        if (checkSaveBeforeClose()) {
-            LOGGER.info("Application closed");
+        if (requestClose()) {
             dispose();
-        } else {
-            LOGGER.fine("Close cancelled by the user");
+            System.exit(0);
         }
     }
 

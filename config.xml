@@ -12,11 +12,11 @@
             <comment></comment>
         </field>
         <field position="2">
-            <title>Name/title>
+            <title>Name</title>
             <value>UserName</value>
             <comment></comment>
         </field>
-        ....
+        <!-- .... -->
     </fields>
     <keys/>
 </configuration>
